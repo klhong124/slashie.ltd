@@ -7,9 +7,10 @@ import { company, whatsappUrl } from "@/content/company";
 import { localeHref, unprefixedPath } from "@/content/get-copy";
 import type { Locale } from "@/content/types";
 
-/** Thumb-reach call to action on small screens; hidden on the contact page itself. */
+/** Thumb-reach call to action on small screens; hidden where the page has its own email action. */
 export function MobileCta({ locale, label }: { locale: Locale; label: string }) {
-  if (unprefixedPath(usePathname()) === "/contact") return null;
+  const path = unprefixedPath(usePathname());
+  if (path === "/contact" || path === "/careers") return null;
 
   return (
     <div className="mobile-cta fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">

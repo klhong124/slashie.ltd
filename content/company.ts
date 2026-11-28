@@ -9,6 +9,7 @@ export const company = {
   number: "17276315",
   jurisdiction: "England and Wales",
   email: "hello@slashie.ltd",
+  careersEmail: "careers@slashie.ltd",
   url: "https://slashie.ltd",
   registerUrl:
     "https://find-and-update.company-information.service.gov.uk/company/17276315",

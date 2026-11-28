@@ -11,6 +11,7 @@ Corporate site for [Slashie Ltd](https://slashie.ltd), a UK company (no. 1727631
 | Products (Slashie, DanPartners) | `/products` | `/zh-hk/products` |
 | Pricing | `/pricing` | `/zh-hk/pricing` |
 | Team | `/team` | `/zh-hk/team` |
+| Careers | `/careers` | `/zh-hk/careers` |
 | Contact (enquiry builder) | `/contact` | `/zh-hk/contact` |
 | Privacy | `/privacy` | `/zh-hk/privacy` |
 

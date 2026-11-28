@@ -2,7 +2,7 @@ export const locales = ["en", "zh-hk"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const pagePaths = ["/", "/services", "/products", "/pricing", "/team", "/contact", "/privacy"] as const;
+export const pagePaths = ["/", "/services", "/products", "/pricing", "/team", "/careers", "/contact", "/privacy"] as const;
 
 export type PagePath = (typeof pagePaths)[number];
 
@@ -108,6 +108,7 @@ export type SiteCopy = {
       contact: string;
       register: string;
       registration: string;
+      careers: string;
       privacy: string;
     };
     mobileCta: string;
@@ -242,6 +243,15 @@ export type SiteCopy = {
       copied: string;
       bodyLabels: { name: string; business: string; need: string; language: string };
     };
+  };
+  careers: {
+    meta: Meta;
+    hero: Hero;
+    openings: Card;
+    include: SectionIntro & { items: string[] };
+    emailLabel: string;
+    cta: string;
+    subject: string;
   };
   privacy: {
     meta: Meta;

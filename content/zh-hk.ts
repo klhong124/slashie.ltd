@@ -34,6 +34,7 @@ export const zhHk: SiteCopy = {
       contact: "聯絡",
       register: "公司註冊紀錄",
       registration: `${company.name} 是一間在英格蘭及威爾斯註冊的公司。公司編號 ${company.number}。註冊辦事處：${registeredOffice}。`,
+      careers: "招聘",
       privacy: "私隱",
     },
     mobileCta: "同我哋傾吓",
@@ -640,6 +641,29 @@ export const zhHk: SiteCopy = {
       copied: "已複製",
       bodyLabels: { name: "名字", business: "生意", need: "需要", language: "語言" },
     },
+  },
+  careers: {
+    meta: {
+      title: "招聘",
+      description: `Slashie Ltd 是一間小型英國資訊科技方案公司。目前沒有公開招聘的職位。歡迎自薦及引薦，請電郵 ${company.careersEmail}。`,
+    },
+    hero: {
+      eyebrow: "招聘",
+      title: "與 Slashie Ltd 共事",
+      lede: "Slashie Ltd 是一間小型英國資訊科技方案公司。我們為客戶設計及建造網站、應用程式和網上系統，並開發自家產品 Slashie 及 Dan。",
+    },
+    openings: {
+      title: "目前沒有公開職缺",
+      body: "我們目前沒有刊登任何職位。公司由創辦人帶領。我們仍然歡迎自薦及引薦，包括工程師、設計師，以及自由工作者或合約人員。",
+    },
+    include: {
+      eyebrow: "來信",
+      title: "電郵請包括",
+      items: ["簡短的自我介紹", "你希望參與的工作", "作品集、履歷、GitHub 或 LinkedIn 的連結"],
+    },
+    emailLabel: "電郵我們",
+    cta: "發送職位查詢",
+    subject: "職位查詢",
   },
   privacy: {
     meta: {

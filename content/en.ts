@@ -31,6 +31,7 @@ export const en: SiteCopy = {
       contact: "Contact",
       register: "Companies House record",
       registration: `${company.name} is a company registered in ${company.jurisdiction}. Company no. ${company.number}. Registered office: ${registeredOffice}.`,
+      careers: "Careers",
       privacy: "Privacy",
     },
     mobileCta: "Talk to us",
@@ -717,6 +718,33 @@ export const en: SiteCopy = {
       copied: "Copied",
       bodyLabels: { name: "Name", business: "Business", need: "Need", language: "Preferred language" },
     },
+  },
+  careers: {
+    meta: {
+      title: "Careers",
+      description: `Slashie Ltd is a small UK IT solutions company. No roles are advertised at the moment. Speculative applications are welcome at ${company.careersEmail}.`,
+    },
+    hero: {
+      eyebrow: "Careers",
+      title: "Work with Slashie Ltd.",
+      lede: "Slashie Ltd is a small UK IT solutions company. We design and build websites, apps and online systems for clients, and we build our own products, Slashie and Dan.",
+    },
+    openings: {
+      title: "No advertised openings",
+      body: "There are no roles advertised at the moment. The company is led by its founder. We still welcome speculative applications and introductions, including from engineers, designers, and freelancers or contractors.",
+    },
+    include: {
+      eyebrow: "Your email",
+      title: "What to include",
+      items: [
+        "A short introduction",
+        "What you would like to work on",
+        "Links to a portfolio, CV, GitHub or LinkedIn",
+      ],
+    },
+    emailLabel: "Email us",
+    cta: "Send a careers enquiry",
+    subject: "Careers enquiry",
   },
   privacy: {
     meta: {

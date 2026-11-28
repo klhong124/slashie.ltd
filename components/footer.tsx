@@ -36,6 +36,14 @@ export function Footer({ copy }: { copy: SiteCopy }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={localeHref(locale, "/careers")}
+                className="inline-flex min-h-9 items-center text-sm hover:text-link"
+              >
+                {footer.careers}
+              </Link>
+            </li>
           </ul>
         </nav>
         <div className="md:col-span-2">

@@ -303,6 +303,10 @@ export const en: SiteCopy = {
         body: "If you email hello@slashie.ltd, we use your message and contact details to reply. We do not sell them or use them for unrelated marketing.",
       },
       {
+        title: "When you use the chat assistant",
+        body: "The assistant is an AI. Your messages are sent to Anthropic, which runs the model, to write the replies, and Anthropic handles them under its own terms. This site does not store the chat. We keep your IP address in memory for a short time to limit how many questions one visitor can ask. Please leave out personal or confidential details.",
+      },
+      {
         title: "Your rights",
         body: "Under UK data protection law you can ask what we hold about you, and ask us to correct or delete it. Email hello@slashie.ltd.",
       },

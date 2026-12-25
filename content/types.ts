@@ -2,11 +2,11 @@ export const locales = ["en", "zh-hk"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const pagePaths = ["/", "/services", "/products", "/pricing", "/team", "/careers", "/contact", "/privacy"] as const;
+export const pagePaths = ["/", "/products", "/careers", "/contact", "/privacy"] as const;
 
 export type PagePath = (typeof pagePaths)[number];
 
-/** Internal hrefs are written without a locale prefix ("/pricing", "/#faq"). */
+/** Internal hrefs are written without a locale prefix ("/products", "/#faq"). */
 export type Action = {
   href: string;
   label: string;
@@ -36,46 +36,6 @@ export type SectionIntro = {
 export type Hero = SectionIntro & {
   primary?: Action;
   secondary?: Action;
-};
-
-export type Service = {
-  id: string;
-  title: string;
-  outcome: string;
-  body: string;
-  includes: string[];
-};
-
-export type Tier = {
-  name: string;
-  audience: string;
-  price: string;
-  cadence: string;
-  includes: string[];
-  featured?: boolean;
-};
-
-export type TierGroup = SectionIntro & {
-  tiers: Tier[];
-};
-
-export type TeamMember = {
-  name: string;
-  role: string;
-  body: string;
-  href: string;
-  linkLabel: string;
-  tags: string[];
-};
-
-export type Sector = {
-  id: string;
-  name: string;
-  problem: string;
-  build: string[];
-  outcome: string;
-  /** Optional aim shown under one sector. Not a past project. */
-  addon?: string;
 };
 
 export type TrustItem = {
@@ -129,30 +89,9 @@ export type SiteCopy = {
       rows: { label: string; value: string }[];
     };
     trust: TrustItem[];
-    stuck: SectionIntro & { items: Card[] };
-    sectors: SectionIntro & {
-      problemLabel: string;
-      buildLabel: string;
-      outcomeLabel: string;
-      note: string;
-      items: Sector[];
-    };
-    services: SectionIntro & { more: Action };
-    cantonese: SectionIntro & { points: string[] };
-    why: SectionIntro & { items: Card[] };
-    process: SectionIntro & { steps: Card[] };
     products: SectionIntro & { more: Action };
-    pricing: SectionIntro & { more: Action };
+    about: SectionIntro & { items: Card[] };
     faq: SectionIntro & { items: Faq[] };
-  };
-  services: {
-    meta: Meta;
-    hero: Hero;
-    includesLabel: string;
-    items: Service[];
-    /** Short note after the service list. Corporate styling, not the Dan theme. */
-    danNote: string;
-    stack: SectionIntro & { items: string[] };
   };
   products: {
     meta: Meta;
@@ -183,39 +122,13 @@ export type SiteCopy = {
         gloss: string;
       };
       title: string;
-      /** Single intro used on Home, including the 0% commission line. */
+      /** Single intro used on Home. */
       homeBody: string;
       paragraphs: string[];
       status: string;
       link: string;
       contact: Action;
     };
-  };
-  pricing: {
-    meta: Meta;
-    hero: Hero;
-    notice: string;
-    featuredLabel: string;
-    tierCta: Action;
-    groups: TierGroup[];
-    included: SectionIntro & { items: string[] };
-    compare: SectionIntro & {
-      featureLabel: string;
-      yes: string;
-      no: string;
-      rows: { label: string; values: (boolean | string)[] }[];
-    };
-    how: SectionIntro & { steps: Card[] };
-    faq: SectionIntro & { items: Faq[] };
-  };
-  team: {
-    meta: Meta;
-    hero: Hero;
-    founderSection: SectionIntro;
-    founder: TeamMember;
-    /** Rendered only when non-empty. */
-    members: TeamMember[];
-    principles: SectionIntro & { items: Card[] };
   };
   contact: {
     meta: Meta;

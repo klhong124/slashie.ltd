@@ -12,7 +12,7 @@ const options: { locale: Locale; label: string; hrefLang: string }[] = [
 /**
  * Links to the same page in the other locale. Plain anchors on purpose: each
  * locale is its own root layout (a full load either way), and the client router
- * cannot see the proxy rewrite, so prefetching "/pricing" would hit /[lang].
+ * cannot see the proxy rewrite, so prefetching "/products" would hit /[lang].
  */
 export function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
   const path = unprefixedPath(usePathname());

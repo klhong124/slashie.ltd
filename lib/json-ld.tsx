@@ -6,14 +6,14 @@ const orgId = `${company.url}/#organization`;
 
 const absolute = (path: string) => `${company.url}${path === "/" ? "" : path}`;
 
-/** Company-wide graph: the business, its services and the website. */
+/** Company-wide graph: the business, its products and the website. */
 export function organizationJsonLd(copy: SiteCopy) {
   const inLanguage = copy.htmlLang;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "ProfessionalService"],
+        "@type": "Organization",
         "@id": orgId,
         name: company.name,
         legalName: company.legalName,
@@ -24,12 +24,6 @@ export function organizationJsonLd(copy: SiteCopy) {
         description: copy.home.meta.description,
         slogan: copy.home.hero.title,
         knowsLanguage: ["en-GB", "yue", "zh-Hant-HK"],
-        availableLanguage: [
-          { "@type": "Language", name: "English", alternateName: "en" },
-          { "@type": "Language", name: "Cantonese", alternateName: "yue" },
-          { "@type": "Language", name: "Traditional Chinese", alternateName: "zh-Hant" },
-        ],
-        areaServed: { "@type": "Country", name: "United Kingdom" },
         identifier: {
           "@type": "PropertyValue",
           propertyID: "UK Companies House number",
@@ -45,36 +39,37 @@ export function organizationJsonLd(copy: SiteCopy) {
         location: { "@type": "Place", address: registeredOffice },
         contactPoint: {
           "@type": "ContactPoint",
-          contactType: "sales",
+          contactType: "customer support",
           email: company.email,
           areaServed: "GB",
           availableLanguage: ["English", "Cantonese"],
         },
-        founder: {
-          "@type": "Person",
-          name: copy.team.founder.name,
-          url: copy.team.founder.href,
-        },
         brand: [
-          { "@type": "Brand", name: "Slashie", url: "https://slashie.app" },
-          { "@type": "Brand", name: "DanPartners", url: "https://dan.partners" },
+          { "@type": "Brand", name: "SlashieApp", url: "https://slashie.app" },
+          { "@type": "Brand", name: "Dan", url: "https://dan.partners" },
         ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: copy.services.hero.eyebrow,
-          itemListElement: copy.services.items.map((service) => ({
+        makesOffer: [
+          {
             "@type": "Offer",
             itemOffered: {
-              "@type": "Service",
-              name: service.title,
-              description: service.outcome,
-              url: absolute(localeHref(copy.locale, `/services#${service.id}`)),
-              areaServed: { "@type": "Country", name: "United Kingdom" },
-              availableLanguage: ["en-GB", "yue", "zh-Hant-HK"],
-              provider: { "@id": orgId },
+              "@type": "SoftwareApplication",
+              name: "SlashieApp",
+              applicationCategory: "MarketplaceApplication",
+              url: "https://slashie.app",
+              description: copy.products.slashie.summary,
             },
-          })),
-        },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "SoftwareApplication",
+              name: "Dan",
+              applicationCategory: "BusinessApplication",
+              url: "https://dan.partners",
+              description: copy.products.dan.homeBody,
+            },
+          },
+        ],
         sameAs: [company.linkedin, company.githubOrg, company.registerUrl],
       },
       {

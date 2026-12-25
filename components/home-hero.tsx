@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/section";
 import { localeHref } from "@/content/get-copy";
 import type { SiteCopy } from "@/content/types";
 
-function ProjectBrief({ brief }: { brief: SiteCopy["home"]["brief"] }) {
+function ProductBrief({ brief }: { brief: SiteCopy["home"]["brief"] }) {
   return (
     <div aria-hidden="true" className="brief relative mx-auto w-full max-w-md lg:max-w-none">
       <div className="absolute inset-x-6 -bottom-3 h-full rounded-2xl border border-line bg-subtle" />
@@ -87,7 +87,7 @@ export function HomeHero({ copy }: { copy: SiteCopy }) {
           </ul>
         </div>
         <div className="rise rise-4 lg:col-span-5">
-          <ProjectBrief brief={brief} />
+          <ProductBrief brief={brief} />
         </div>
       </div>
     </section>

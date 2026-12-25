@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * English is served from unprefixed URLs (/pricing) by rewriting to /en/pricing.
+ * English is served from unprefixed URLs (/products) by rewriting to /en/products.
  * Traditional Chinese keeps its /zh-hk prefix. Direct /en/* URLs redirect to the
  * unprefixed form so each page has one public address. Generated metadata
  * images are left alone because their URLs carry the /en prefix.

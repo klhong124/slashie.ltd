@@ -4,7 +4,7 @@ import { localeHref } from "@/content/get-copy";
 import { locales, pagePaths } from "@/content/types";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = "2026-11-25";
+  const updated = "2026-12-25";
   const absolute = (path: string) => `${company.url}${path === "/" ? "" : path}`;
 
   return pagePaths.flatMap((path) =>

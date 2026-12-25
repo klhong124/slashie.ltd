@@ -38,15 +38,36 @@ bun run build
 bun start
 ```
 
-`bun run lint` runs ESLint.
+`bun run lint` runs ESLint and `bun run test` runs the unit tests.
 
-No environment variables are required. Do not commit secrets.
+The site itself needs no environment variables. The chat assistant needs one, below. Do not commit secrets.
+
+## Chat assistant
+
+The button in the corner of every page opens an AI assistant that answers in English or Traditional Chinese, from this site's published copy and nothing else.
+
+| Variable | Needed | What it does |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Yes | Lets `/api/chat` call Claude. Only the server reads it. Without it the assistant opens and says it isn't available. |
+| `ANTHROPIC_MODEL` | No | Any Claude model ID. Defaults to `claude-haiku-5-5`. |
+
+For local development, copy `.env.example` to `.env.local` and add a key. On Vercel, add the key under **Settings → Environment Variables** and redeploy.
+
+- **What it knows.** `lib/chat/context.ts` turns `content/company.ts` and every page in `pagePaths` into an outline, in both languages. Edit the copy and the assistant follows on the next deploy. Never write company facts into `lib/chat/`. The rules it answers by are in `lib/chat/system-prompt.ts`.
+- **Its own words.** Labels, errors and the greeting are in `content/chat.ts`. The suggested questions are the first four of `home.faq`.
+- **Limits.** `lib/chat/limits.ts` has the length of a question and of a chat, and the questions per visitor per minute and per day.
+- **Privacy.** Messages go to Anthropic. The site doesn't store or log them, and the privacy page says so. Keep the two in step.
+
+Decisions to revisit:
+
+- **2026-12-25, temporary: rate limits live in memory.** Each server instance counts for itself and a restart forgets, because the site has no store to share counts in. Until it has one, a monthly spend limit on the API key is what caps the cost, so set one in the [Claude Console](https://platform.claude.com/spending/rate-limits).
+- **2026-12-25: visitors are told apart by the address Vercel reports.** That holds while Vercel serves the domain directly. With a proxy such as Cloudflare in front, `getVisitorId` in `lib/chat/request.ts` has to change, or all visitors share one limit.
 
 ## Deploy on Vercel
 
 1. Import the GitHub repository `klhong124/slashie.ltd`.
 2. Framework preset: Next.js. Vercel uses Bun when `bun.lock` is present.
-3. Leave the environment variable list empty.
+3. Add `ANTHROPIC_API_KEY` for the chat assistant. Everything else works without it.
 4. Deploy. The production build command is `bun run build`.
 
 ## Point slashie.ltd at Vercel

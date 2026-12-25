@@ -11,7 +11,8 @@ export function Footer({ copy }: { copy: SiteCopy }) {
   const { footer } = chrome;
 
   return (
-    <footer className="border-t border-line bg-canvas py-14">
+    // The extra room at the bottom keeps the last line clear of the chat button.
+    <footer className="border-t border-line bg-canvas pt-14 pb-20 lg:pb-24">
       <div className="mx-auto grid w-full max-w-[80rem] gap-10 px-4 md:grid-cols-12 md:px-6 lg:px-8">
         <div className="md:col-span-5">
           <Logo className="h-7" />

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { notFound } from "next/navigation";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { chatCopy } from "@/content/chat";
 import { company } from "@/content/company";
 import { getCopy, isLocale } from "@/content/get-copy";
 import { locales } from "@/content/types";
@@ -67,6 +69,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </div>
         <Footer copy={copy} />
         <MobileCta locale={lang} label={copy.chrome.mobileCta} />
+        <ChatWidget
+          locale={lang}
+          ui={chatCopy[lang].ui}
+          email={company.email}
+          starters={copy.home.faq.items.slice(0, 4).map((item) => item.question)}
+          newTab={copy.chrome.newTab}
+        />
       </body>
     </html>
   );
